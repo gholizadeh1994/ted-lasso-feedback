@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>بازخورد به سبک تد لاسو — ویژه رؤسا و مسئولین شرکت مکو</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Moderne Base Palette */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* 2. RTL / DANA-inspired Typography */
+      --font-headline: 'Dana', 'Vazirmatn', 'DM Serif Display', sans-serif;
+      --font-body: 'Dana', 'Vazirmatn', 'Lexend', sans-serif;
+      --font-label: 'Dana', 'Vazirmatn', 'Lexend', sans-serif;
+
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --rounded-full: 9999px;
+
+      --ink-border: 2px solid var(--outline);
+      --soft-border: 1.5px solid var(--outline-variant);
+
+      /* 3. Shared Tokens */
+      --positive: #1f6f6b;
+      --warning: #a87710;
+      --focus: #1f6f6b;
+
+      /* Interactive Card & Tab Color Tokens (Derived from Moderne Spot Inks) */
+      --tint-teal: #dcece8;
+      --active-teal: #1f6f6b;
+      --on-active-teal: #ffffff;
+
+      --tint-mustard: #f5e5ba;
+      --active-mustard: #d89b1c;
+      --on-active-mustard: #2b2a26;
+
+      --tint-orange: #f6dfd5;
+      --active-orange: #ad431b;
+      --on-active-orange: #ffffff;
+
+      --tint-sage: #cde2dc;
+      --active-sage: #17504d;
+      --on-active-sage: #ffffff;
+
+      --tint-plum: #f3dce2;
+      --active-plum: #9a1f3a;
+      --on-active-plum: #ffffff;
+
+      --tint-walnut: #ebe1ce;
+      --active-walnut: #6b4a2e;
+      --on-active-walnut: #ffffff;
+
+      /* Ted Lasso Believe Accent (Harmonized with Moderne) */
+      --believe-bg: #e0a526;
+      --believe-ink: #1b2845;
+
+      /* Orbs for RTL Hero (top-left corner in RTL) */
+      --orb-r: 2.5rem;
+      --orb-r-small: 1.9rem;
+      --orb-clearance: 9.5rem;
+      --orbs-rtl:
+        radial-gradient(circle at 4.2rem 4.6rem, color-mix(in srgb, var(--data-2) 88%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at 6.6rem 3.5rem, color-mix(in srgb, var(--primary) 84%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at 9.1rem 4.5rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.4rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.875rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      letter-spacing: 0;
+      text-transform: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    button { cursor: pointer; }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .kicker-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+
+    /* Hero Title Block (Moderne Orbs + Believe Placard) */
+    .title-block {
+      position: relative;
+      background-color: var(--surface-container-low);
+      background-image: var(--orbs-rtl);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+    .hero-title .accent-word {
+      color: var(--secondary);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+      max-width: 54ch;
+    }
+    .hero-nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-2px);
+    }
+    .jump-chip:active {
+      transform: translateY(0);
+    }
+
+    /* Ted Lasso Believe Placard */
+    .hero-side {
+      padding-inline-end: var(--space-sm);
+      padding-top: 6.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .believe-sign {
+      background: var(--believe-bg);
+      color: var(--believe-ink);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      text-align: center;
+      transform: rotate(-1.5deg);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .believe-sign:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+    .believe-word {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      display: block;
+    }
+    .believe-sub {
+      display: block;
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--believe-ink);
+    }
+    .hero-quote-box {
+      background: var(--tint-teal);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .hero-quote-author {
+      display: block;
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Section Dividers */
+    .module-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--outline-variant);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .module-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .module-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Filter / Tab Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .color-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .color-tab:hover {
+      transform: translateY(-2px);
+    }
+    .color-tab[data-tone="teal"].is-active {
+      background: var(--active-teal);
+      color: var(--on-active-teal);
+      box-shadow: 0 0 0 3px var(--tint-teal);
+    }
+    .color-tab[data-tone="mustard"].is-active {
+      background: var(--active-mustard);
+      color: var(--on-active-mustard);
+      box-shadow: 0 0 0 3px var(--tint-mustard);
+    }
+    .color-tab[data-tone="orange"].is-active {
+      background: var(--active-orange);
+      color: var(--on-active-orange);
+      box-shadow: 0 0 0 3px var(--tint-orange);
+    }
+    .color-tab[data-tone="sage"].is-active {
+      background: var(--active-sage);
+      color: var(--on-active-sage);
+      box-shadow: 0 0 0 3px var(--tint-sage);
+    }
+    .color-tab[data-tone="plum"].is-active {
+      background: var(--active-plum);
+      color: var(--on-active-plum);
+      box-shadow: 0 0 0 3px var(--tint-plum);
+    }
+    .color-tab[data-tone="walnut"].is-active {
+      background: var(--active-walnut);
+      color: var(--on-active-walnut);
+      box-shadow: 0 0 0 3px var(--tint-walnut);
+    }
+
+    /* Section 1: Whiplash vs Ted Lasso Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-card {
+      text-align: right;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .compare-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .compare-card[data-side="whiplash"] {
+      background: var(--tint-plum);
+      color: var(--on-surface);
+    }
+    .compare-card[data-side="whiplash"].is-active {
+      background: var(--active-plum);
+      color: var(--on-active-plum);
+      box-shadow: 0 0 0 4px var(--tint-plum);
+    }
+    .compare-card[data-side="lasso"] {
+      background: var(--tint-teal);
+      color: var(--on-surface);
+    }
+    .compare-card[data-side="lasso"].is-active {
+      background: var(--active-teal);
+      color: var(--on-active-teal);
+      box-shadow: 0 0 0 4px var(--tint-teal);
+    }
+    .compare-card:hover {
+      transform: translateY(-3px);
+    }
+    .compare-card.is-active h3,
+    .compare-card.is-active .compare-quote,
+    .compare-card.is-active .compare-meta {
+      color: inherit;
+    }
+    .compare-card.is-active .compare-quote {
+      border-inline-start-color: currentColor;
+      background: color-mix(in srgb, var(--background) 14%, transparent);
+    }
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+    }
+    .compare-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .compare-quote {
+      border-inline-start: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background: color-mix(in srgb, var(--surface-container-low) 75%, transparent);
+      border-radius: 0.75rem;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+    .compare-meta {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .compare-insight-bar {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .insight-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2: Radical Candor Interactive 2x2 Matrix */
+    .candor-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quadrant-card {
+      text-align: right;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 168px;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .quadrant-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .quadrant-card:hover {
+      transform: translateY(-2px);
+    }
+    .quadrant-card[data-q="radical"] {
+      background: var(--tint-teal);
+    }
+    .quadrant-card[data-q="radical"].is-active {
+      background: var(--active-teal);
+      color: var(--on-active-teal);
+      box-shadow: 0 0 0 4px var(--tint-teal);
+    }
+    .quadrant-card[data-q="obnoxious"] {
+      background: var(--tint-orange);
+    }
+    .quadrant-card[data-q="obnoxious"].is-active {
+      background: var(--active-orange);
+      color: var(--on-active-orange);
+      box-shadow: 0 0 0 4px var(--tint-orange);
+    }
+    .quadrant-card[data-q="ruinous"] {
+      background: var(--tint-mustard);
+    }
+    .quadrant-card[data-q="ruinous"].is-active {
+      background: var(--active-mustard);
+      color: var(--on-active-mustard);
+      box-shadow: 0 0 0 4px var(--tint-mustard);
+    }
+    .quadrant-card[data-q="manipulative"] {
+      background: var(--tint-walnut);
+    }
+    .quadrant-card[data-q="manipulative"].is-active {
+      background: var(--active-walnut);
+      color: var(--on-active-walnut);
+      box-shadow: 0 0 0 4px var(--tint-walnut);
+    }
+    .quadrant-card.is-active h3,
+    .quadrant-card.is-active .q-axes,
+    .quadrant-card.is-active .q-short {
+      color: inherit;
+    }
+    .q-axes {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .quadrant-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .q-short {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .candor-detail-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .detail-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--on-surface);
+      color: var(--background);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .detail-box {
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1rem;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .detail-box-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .kind-vs-nice {
+      background: var(--tint-sage);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kind-col h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 3: 4-Pillar Toolkit (Tabs + Interactive Panels) */
+    .toolkit-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .toolkit-panel[data-tone="teal"] { background: color-mix(in srgb, var(--tint-teal) 50%, var(--surface-container-low)); }
+    .toolkit-panel[data-tone="mustard"] { background: color-mix(in srgb, var(--tint-mustard) 45%, var(--surface-container-low)); }
+    .toolkit-panel[data-tone="sage"] { background: color-mix(in srgb, var(--tint-sage) 50%, var(--surface-container-low)); }
+    .toolkit-panel[data-tone="orange"] { background: color-mix(in srgb, var(--tint-orange) 45%, var(--surface-container-low)); }
+
+    /* SBI Cards & Builder */
+    .sbi-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sbi-step-card {
+      text-align: right;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .sbi-step-card:nth-child(even) { border-radius: var(--leaf-mirror); }
+    .sbi-step-card:hover { transform: translateY(-2px); }
+    .sbi-step-card.is-active {
+      background: var(--active-teal);
+      color: var(--on-active-teal);
+    }
+    .sbi-step-card.is-active .sbi-code,
+    .sbi-step-card.is-active p { color: inherit; }
+    .sbi-code {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .sbi-builder {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sbi-script-output {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .sbi-part {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1rem;
+      padding: var(--space-md);
+    }
+    .sbi-part strong {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Curiosity & Yes-And Flipper Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flip-card {
+      text-align: right;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .flip-card:nth-child(even) { border-radius: var(--leaf-mirror); }
+    .flip-card:hover { transform: translateY(-2px); }
+    .flip-card.is-flipped {
+      background: var(--active-mustard);
+      color: var(--on-active-mustard);
+      box-shadow: 0 0 0 4px var(--tint-mustard);
+    }
+    .flip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded);
+      width: fit-content;
+      background: var(--tint-plum);
+      color: var(--error);
+    }
+    .flip-card.is-flipped .flip-tag {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* SCARF 5-Domain Interactive Strip */
+    .scarf-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .scarf-btn {
+      text-align: center;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 92px;
+      justify-content: center;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .scarf-btn:hover { transform: translateY(-2px); }
+    .scarf-btn.is-active {
+      background: var(--active-sage);
+      color: var(--on-active-sage);
+      box-shadow: 0 0 0 3px var(--tint-sage);
+    }
+    .scarf-letter {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .scarf-detail-card {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .scarf-col {
+      background: var(--surface-container-low);
+      border-radius: 1rem;
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+    }
+    .scarf-col.reward {
+      background: var(--tint-teal);
+      border-color: var(--primary);
+    }
+    .scarf-col.threat {
+      background: var(--tint-plum);
+      border-color: var(--error);
+    }
+
+    /* Rituals & Talent Conversations Grid (Orange Tab) */
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ritual-card {
+      text-align: right;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .ritual-card:nth-child(even) { border-radius: var(--leaf-mirror); }
+    .ritual-card:hover { transform: translateY(-2px); }
+    .ritual-card.is-active {
+      background: var(--active-orange);
+      color: var(--on-active-orange);
+      box-shadow: 0 0 0 4px var(--tint-orange);
+    }
+    .ritual-card.is-active p,
+    .ritual-card.is-active .ritual-kicker { color: inherit; }
+    .ritual-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Section 4: MECO Interactive Practice Simulator */
+    .simulator-shell {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .sim-scenario-banner {
+      background: var(--tint-mustard);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sim-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sim-option-card {
+      text-align: right;
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--background);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .sim-option-card:hover { transform: translateY(-2px); }
+    .sim-option-card.is-chosen[data-grade="best"] {
+      background: var(--active-teal);
+      color: var(--on-active-teal);
+      box-shadow: 0 0 0 4px var(--tint-teal);
+    }
+    .sim-option-card.is-chosen[data-grade="soft"] {
+      background: var(--active-mustard);
+      color: var(--on-active-mustard);
+      box-shadow: 0 0 0 4px var(--tint-mustard);
+    }
+    .sim-option-card.is-chosen[data-grade="harsh"] {
+      background: var(--active-plum);
+      color: var(--on-active-plum);
+      box-shadow: 0 0 0 4px var(--tint-plum);
+    }
+    .sim-option-card.is-chosen .sim-opt-label { color: inherit; }
+    .sim-opt-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .sim-feedback-panel {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .meter-track {
+      height: 12px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    /* Section 5: Dedicated Podcast QR Section (ONLY QR Code Image, No Buttons/Links) */
+    .podcast-qr-section {
+      background: var(--tint-sage);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-lg);
+    }
+    .podcast-qr-frame {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .podcast-qr-frame svg {
+      display: block;
+      width: 220px;
+      height: 220px;
+      max-width: 100%;
+    }
+
+    /* Footer Sources Note */
+    .sources-footer {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 860px) {
+      .title-block {
+        grid-template-columns: 1fr;
+        padding-top: 6.5rem;
+      }
+      .hero-side {
+        padding-top: 0;
+      }
+      .compare-grid,
+      .candor-layout,
+      .sim-feedback-panel,
+      .scarf-detail-card,
+      .kind-vs-nice {
+        grid-template-columns: 1fr;
+      }
+      .scarf-grid {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block,
+      .toolkit-panel,
+      .simulator-shell,
+      .podcast-qr-section {
+        padding: var(--space-lg);
+      }
+      .title-block {
+        padding-top: 6rem;
+      }
+      .quadrant-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO BLOCK -->
+    <header class="title-block">
+      <div class="hero-main">
+        <span class="kicker-stamp">
+          <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+          میکرولرنینگ اختصاصی رؤسا و مسئولین شرکت مکو
+        </span>
+        <h1 class="hero-title">
+          بازخورد به سبک <span class="accent-word">تد لاسو</span>
+        </h1>
+        <p class="hero-lede">
+          چگونه در جایگاه مدیر یا سرپرست در شرکت مکو، بدون ترس و تحقیر، معیارهای حرفه‌ای را حفظ کنیم، خطاها را با شفافیت اصلاح کنیم و گفت‌وگوهای روزمره را به موتور اعتماد و رشد تیم تبدیل کنیم؟
+        </p>
+        <div class="hero-nav-chips" role="navigation" aria-label="دسترسی سریع به بخش‌ها">
+          <button type="button" class="jump-chip" onclick="jumpToSection('sec-contrast')">
+            <i data-lucide="git-compare" aria-hidden="true" style="width:16px;height:16px;"></i>
+            تد لاسو در برابر ویپلش
+          </button>
+          <button type="button" class="jump-chip" onclick="jumpToSection('sec-candor')">
+            <i data-lucide="compass" aria-hidden="true" style="width:16px;height:16px;"></i>
+            قطب‌نمای صراحت رادیکال
+          </button>
+          <button type="button" class="jump-chip" onclick="jumpToSection('sec-toolkit')">
+            <i data-lucide="wrench" aria-hidden="true" style="width:16px;height:16px;"></i>
+            جعبه ابزار گفت‌وگو
+          </button>
+          <button type="button" class="jump-chip" onclick="jumpToSection('sec-practice')">
+            <i data-lucide="message-square-check" aria-hidden="true" style="width:16px;height:16px;"></i>
+            تمرین واقعی مدیران مکو
+          </button>
+          <button type="button" class="jump-chip" onclick="jumpToSection('sec-podcast')">
+            <i data-lucide="headphones" aria-hidden="true" style="width:16px;height:16px;"></i>
+            پادکست اختصاصی
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="believe-sign" aria-label="پوستر باور تد لاسو">
+          <span class="believe-word" dir="ltr">BELIEVE</span>
+          <span class="believe-sub">باور به توانمندی تیم، زیربنای صراحت سازنده در مکو</span>
+        </div>
+        <blockquote class="hero-quote-box">
+          «بازخورد پیش از آنکه عملکرد را شکل دهد، آدم‌ها را شکل می‌دهد. وقتی همکاران مطمئن باشند که شما به رشدشان باور دارید، شنیدن حقیقت سخت برایشان ممکن می‌شود.»
+          <span class="hero-quote-author">اصل محوری رهبری در لحظات پرفشار</span>
+        </blockquote>
+      </div>
+    </header>
+
+    <!-- SECTION 1: TED LASSO VS WHIPLASH -->
+    <section id="sec-contrast" class="module-section">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="scale" aria-hidden="true" style="width:16px;height:16px;"></i>
+          گام اول — ریشه‌شناسی اثر بازخورد
+        </span>
+        <h2 class="section-title">ترس اطاعت می‌آورد؛ باور و صراحت، درخشش می‌سازد</h2>
+        <p class="section-lede">
+          بسیاری از رؤسا تصور می‌کنند سخت‌گیری یعنی فشار و فریاد، در حالی که تفاوت واقعی در تنظیم هیجانی مدیر هنگام بیان بازخورد است. روی لنزهای زیر و دو کارت مقایسه کلیک کنید:
+        </p>
+      </div>
+
+      <div class="pill-row" role="tablist" aria-label="لنزهای مقایسه سبک بازخورد">
+        <button type="button" class="color-tab is-active" data-tone="teal" data-lens="tone" onclick="selectComparisonLens('tone', this)">لحن و نیت رهبر</button>
+        <button type="button" class="color-tab" data-tone="orange" data-lens="brain" onclick="selectComparisonLens('brain', this)">اثر بر مغز و ایمنی روانی</button>
+        <button type="button" class="color-tab" data-tone="mustard" data-lens="scene" onclick="selectComparisonLens('scene', this)">دیالوگ واقعی</button>
+        <button type="button" class="color-tab" data-tone="sage" data-lens="meco" onclick="selectComparisonLens('meco', this)">نتیجه در پروژه‌های مکو</button>
+      </div>
+
+      <div class="compare-grid">
+        <button type="button" class="compare-card" data-side="whiplash" id="card-whiplash" onclick="focusCompareSide('whiplash')">
+          <div class="card-top-row">
+            <span class="card-badge">الگوی ویپلش — بازخورد ویرانگر</span>
+            <i data-lucide="shield-alert" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </div>
+          <h3>تحقیر، کنترل و تهدید</h3>
+          <div class="compare-quote" id="whiplash-quote">
+            حمله به شخصیت فرد به جای اصلاح رفتار مشخص؛ استفاده از فشار عصبی و ترس برای گرفتن واکنش فوری.
+          </div>
+          <p class="compare-meta" id="whiplash-meta">
+            کلیک کنید تا تحلیل اثر این سبک بر تیم‌های شرکت مکو را ببینید.
+          </p>
+        </button>
+
+        <button type="button" class="compare-card is-active" data-side="lasso" id="card-lasso" onclick="focusCompareSide('lasso')">
+          <div class="card-top-row">
+            <span class="card-badge">الگوی تد لاسو — بازخورد سازنده</span>
+            <i data-lucide="heart-handshake" aria-hidden="true" style="width:20px;height:20px;"></i>
+          </div>
+          <h3>تفکیک شخص از رفتار + باور به رشد</h3>
+          <div class="compare-quote" id="lasso-quote">
+            نقد صریح رفتار مشخص با حفظ کامل احترام انسانی، اعلام باور به توانمندی همکار و ارائه گام بعدی روشن.
+          </div>
+          <p class="compare-meta" id="lasso-meta">
+            کلیک کنید تا سه قاعده عملی تد لاسو برای مدیران مکو را ببینید.
+          </p>
+        </button>
+      </div>
+
+      <div class="compare-insight-bar" id="compare-insight-bar">
+        <span class="insight-label">
+          <i data-lucide="lightbulb" aria-hidden="true" style="width:16px;height:16px;"></i>
+          نکته کلیدی برای رؤسا و مسئولین شرکت مکو
+        </span>
+        <p id="compare-insight-text">
+          در سبک تد لاسو، استاندارد بالا حفظ می‌شود اما «شخص» از «عملکرد» جدا می‌شود: ۱) رفتار را نقد کنید نه شخصیت همکار را؛ ۲) باور و اعتماد خود را به توانایی او شفاف بگویید؛ ۳) گام عملی بعدی را دقیق مشخص کنید.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RADICAL CANDOR 2x2 MATRIX -->
+    <section id="sec-candor" class="module-section">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="compass" aria-hidden="true" style="width:16px;height:16px;"></i>
+          گام دوم — قطب‌نمای کیم اسکات و تد لاسو
+        </span>
+        <h2 class="section-title">چهار خانه بازخورد: چرا «صراحت رادیکال» برنده است؟</h2>
+        <p class="section-lede">
+          مدل <bdi dir="ltr">Radical Candor</bdi> بر دو ستون استوار است: «مراقبت و دلسوزی شخصی» و «چالش مستقیم». روی هر کدام از ۴ خانه رنگی زیر کلیک کنید تا معادل رفتاری آن را در مدیریت شرکت مکو ببینید:
+        </p>
+      </div>
+
+      <div class="candor-layout">
+        <div class="quadrant-grid" role="group" aria-label="چهار ربع صراحت رادیکال">
+          <button type="button" class="quadrant-card is-active" data-q="radical" onclick="selectQuadrant('radical', this)">
+            <span class="q-axes">مراقبت بالا + چالش مستقیم بالا</span>
+            <h3>صراحت رادیکال</h3>
+            <p class="q-short">هم قلباً مراقب رشد همکار هستید و هم ضعف کار را شفاف و بی‌تعارف می‌گویید.</p>
+          </button>
+
+          <button type="button" class="quadrant-card" data-q="obnoxious" onclick="selectQuadrant('obnoxious', this)">
+            <span class="q-axes">مراقبت پایین + چالش مستقیم بالا</span>
+            <h3>پرخاشگری آزاردهنده</h3>
+            <p class="q-short">«صداقت بی‌رحمانه»؛ عیب کار را مستقیم می‌گویید اما بدون همدلی و احترام شخصی.</p>
+          </button>
+
+          <button type="button" class="quadrant-card" data-q="ruinous" onclick="selectQuadrant('ruinous', this)">
+            <span class="q-axes">مراقبت بالا + چالش مستقیم پایین</span>
+            <h3>همدلی مخرب</h3>
+            <p class="q-short">از ترس ناراحت شدن همکار، بازخورد اصلاحی را با تعارف می‌پوشانید و مشکل می‌ماند.</p>
+          </button>
+
+          <button type="button" class="quadrant-card" data-q="manipulative" onclick="selectQuadrant('manipulative', this)">
+            <span class="q-axes">مراقبت پایین + چالش مستقیم پایین</span>
+            <h3>عدم صداقت فریبکارانه</h3>
+            <p class="q-short">در ظاهر تعریف بی‌معنی یا سکوت، و در پشت سر گلایه و قضاوت غیرشفاف.</p>
+          </button>
+        </div>
+
+        <div class="candor-detail-panel" id="candor-detail-panel">
+          <span class="detail-pill-tag" id="candor-tag">خانه منتخب: صراحت رادیکال</span>
+          <h3 id="candor-heading">مثال «اسفناج لای دندان» و کت‌وشلوار نیت</h3>
+          <p id="candor-story">
+            در سریال تد لاسو، تد پیش از گفتن یک حقیقت ناخوشایند به نیت، از او می‌پرسد: «اگر اسفناج لای دندانت بود، دوست داشتی بهت بگویم؟» و سپس صریح می‌گوید کت‌وشلوارش مناسب نیست. چون نیت مطمئن است تد برایش ارزش قائل است، نه تنها نمی‌رنجد بلکه با اعتمادبه‌نفس تغییر می‌کند.
+          </p>
+          <div class="detail-box">
+            <span class="detail-box-title">ترجمه در جلسات و پروژه‌های شرکت مکو</span>
+            <p id="candor-meco-example">
+              «آرش، ایده‌ای که برای گزارش ارائه دادی نشان می‌دهد چقدر برای کیفیت کار وقت گذاشته‌ای؛ با این حال، بخش تحلیل ریسک هنوز برای تصمیم‌گیری مدیران کافی نیست. بیا ۱۵ دقیقه روی دو شاخص کلیدی‌اش با هم کار کنیم تا ارائه فردا بی‌نقص باشد.»
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kind-vs-nice">
+        <div class="kind-col">
+          <h4>خوشایند بودن <bdi dir="ltr">(Being Nice)</bdi> — تله مدیریت</h4>
+          <p>توافق سطحی، اجتناب از گفت‌وگوهای سخت برای حفظ آرامش لحظه‌ای مدیر و چشم‌پوشی از عملکرد زیر استاندارد.</p>
+        </div>
+        <div class="kind-col">
+          <h4>مهربانی اصیل <bdi dir="ltr">(Being Kind)</bdi> — روش تد لاسو</h4>
+          <p>دلسوزی واقعی برای آینده حرفه‌ای همکار، همراه با استانداردهای قاطع (مثل نیمکت‌نشین کردن جیمی تارت وقتی به تیم پاس نمی‌دهد).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4-PILLAR TOOLKIT (INTERACTIVE COLOR TABS) -->
+    <section id="sec-toolkit" class="module-section">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="layers" aria-hidden="true" style="width:16px;height:16px;"></i>
+          گام سوم — ابزارهای اجرایی روزمره
+        </span>
+        <h2 class="section-title">جعبه ابزار چهارگانه بازخورد در شرکت مکو</h2>
+        <p class="section-lede">
+          روی هر یک از ۴ تب رنگی زیر کلیک کنید تا ابزار متناظر آن باز شود و بتوانید اجزای آن را به صورت تعاملی آزمایش کنید:
+        </p>
+      </div>
+
+      <div class="pill-row" role="tablist" aria-label="تب‌های جعبه ابزار بازخورد">
+        <button type="button" class="color-tab is-active" data-tone="teal" onclick="selectToolkitTab('sbi', 'teal', this)">
+          ۱. مدل <bdi dir="ltr">SBI+I</bdi>
+        </button>
+        <button type="button" class="color-tab" data-tone="mustard" onclick="selectToolkitTab('curiosity', 'mustard', this)">
+          ۲. کنجکاوی و «بله، و...»
+        </button>
+        <button type="button" class="color-tab" data-tone="sage" onclick="selectToolkitTab('scarf', 'sage', this)">
+          ۳. ایمنی روانی و <bdi dir="ltr">SCARF</bdi>
+        </button>
+        <button type="button" class="color-tab" data-tone="orange" onclick="selectToolkitTab('rituals', 'orange', this)">
+          ۴. فشار آب دوش و ماهی قرمز
+        </button>
+      </div>
+
+      <div class="toolkit-panel" id="toolkit-panel" data-tone="teal">
+        <!-- TAB 1: SBI+I -->
+        <div id="tab-sbi">
+          <div class="sbi-steps-grid">
+            <button type="button" class="sbi-step-card is-active" onclick="selectSbiStep(0, this)">
+              <span class="sbi-code">S — Situation</span>
+              <h4>۱. موقعیت دقیق</h4>
+              <p>زمان و مکان مشخص را بگویید تا ابهام ایجاد نشود (نه «هفته پیش» یا «همیشه»).</p>
+            </button>
+            <button type="button" class="sbi-step-card" onclick="selectSbiStep(1, this)">
+              <span class="sbi-code">B — Behavior</span>
+              <h4>۲. رفتار مشاهده‌پذیر</h4>
+              <p>فقط واقعیت قابل مشاهده را توصیف کنید، بدون برچسب شخصیتی یا حدس و قضاوت.</p>
+            </button>
+            <button type="button" class="sbi-step-card" onclick="selectSbiStep(2, this)">
+              <span class="sbi-code">I — Impact</span>
+              <h4>۳. تأثیر ملموس</h4>
+              <p>توضیح دهید این رفتار چه اثر مثبت یا منفی روی تیم، کار یا همکاران گذاشت.</p>
+            </button>
+            <button type="button" class="sbi-step-card" onclick="selectSbiStep(3, this)">
+              <span class="sbi-code">+I — Intent</span>
+              <h4>۴. پرسش از نیت</h4>
+              <p>با پرسش محترمانه درباره نیت همکار، بازخورد یک‌طرفه را به گفت‌وگوی دوطرفه تبدیل کنید.</p>
+            </button>
+          </div>
+
+          <div class="sbi-builder" style="margin-top: var(--space-lg);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <h4>بازخوردساز سریع برای رؤسا و مسئولین شرکت مکو</h4>
+              <div class="pill-row">
+                <button type="button" class="color-tab is-active" data-tone="teal" onclick="selectSbiPreset('delay', this)">تأخیر در تحویل تسک</button>
+                <button type="button" class="color-tab" data-tone="sage" onclick="selectSbiPreset('interrupt', this)">قطع کردن صحبت در جلسه</button>
+                <button type="button" class="color-tab" data-tone="mustard" onclick="selectSbiPreset('praise', this)">تحسین عملکرد درخشان</button>
+              </div>
+            </div>
+            <div class="sbi-script-output" id="sbi-script-output">
+              <div class="sbi-part"><strong>۱. موقعیت (S)</strong><span>در جلسه هم‌اندیشی روز سه‌شنبه ساعت ۱۰ صبح برای تحویل فاز دوم پروژه مکو...</span></div>
+              <div class="sbi-part"><strong>۲. رفتار (B)</strong><span>ارسال داده‌های نهایی گزارش با ۴۸ ساعت تأخیر و بدون اطلاع‌رسانی قبلی انجام شد.</span></div>
+              <div class="sbi-part"><strong>۳. تأثیر (I)</strong><span>تیم فنی مجبور شد زمان‌بندی تست را فشرده کند و تصمیم‌گیری جلسه به تعویق افتاد.</span></div>
+              <div class="sbi-part"><strong>۴. پرسش از نیت (+I)</strong><span>چه مانعی پیش آمد که باعث این تأخیر شد و چطور می‌توانیم زودتر هماهنگ شویم؟</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CURIOSITY & YES, AND -->
+        <div id="tab-curiosity" hidden>
+          <p style="margin-bottom: var(--space-md);">
+            تد لاسو در بازی دارت می‌گوید: <strong>«کنجکاو باش، نه قضاوت‌گر.»</strong> و در تمرین تیم به جای «نه، اما…» از اصل <strong>«بله، و…»</strong> استفاده می‌کند. روی هر کارت کلیک کنید تا جمله قضاوت‌گر به لحن کنجکاوانه تد لاسو تغییر رنگ دهد:
+          </p>
+          <div class="flip-grid">
+            <button type="button" class="flip-card" onclick="toggleFlipCard(this, 0)">
+              <span class="flip-tag">کلیک برای تبدیل به سبک تد لاسو</span>
+              <h4>«چرا دوباره این اشتباه تکراری رو انجام دادی؟»</h4>
+              <p class="flip-body">این پرسش فوری موضع تدافعی می‌سازد و فرد به جای حل مسئله، دنبال توجیه می‌گردد.</p>
+            </button>
+
+            <button type="button" class="flip-card" onclick="toggleFlipCard(this, 1)">
+              <span class="flip-tag">کلیک برای تبدیل به سبک تد لاسو</span>
+              <h4>«نه، این پیشنهاد اصلاً عملی نیست، اما شاید بعداً بررسی کنیم.»</h4>
+              <p class="flip-body">عبارت «نه، اما…» دروازه مشارکت را می‌بندد و انگیزه ارائه ایده جدید در مکو را کم می‌کند.</p>
+            </button>
+
+            <button type="button" class="flip-card" onclick="toggleFlipCard(this, 2)">
+              <span class="flip-tag">کلیک برای تبدیل به سبک تد لاسو</span>
+              <h4>«می‌خواهم نظارت کنم تا ببینم کجا کم‌کاری می‌کنی.»</h4>
+              <p class="flip-body">نگاه مچ‌گیرانه باعث پنهان‌کاری خطاها و افت کیفیت خروجی واقعی می‌شود.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: SCARF & PSYCHOLOGICAL SAFETY -->
+        <div id="tab-scarf" hidden>
+          <p style="margin-bottom: var(--space-md);">
+            پژوهش‌های امی ادموندسون (ایمنی روانی) و دیوید راک (مدل <bdi dir="ltr">SCARF</bdi>) نشان می‌دهد مغز تهدید اجتماعی هنگام بازخورد را مثل درد فیزیکی پردازش می‌کند. روی هر حرف <bdi dir="ltr">SCARF</bdi> کلیک کنید:
+          </p>
+          <div class="scarf-grid">
+            <button type="button" class="scarf-btn is-active" onclick="selectScarf('S', this)">
+              <span class="scarf-letter">S</span>
+              <span>جایگاه (Status)</span>
+            </button>
+            <button type="button" class="scarf-btn" onclick="selectScarf('C', this)">
+              <span class="scarf-letter">C</span>
+              <span>قطعیت (Certainty)</span>
+            </button>
+            <button type="button" class="scarf-btn" onclick="selectScarf('A', this)">
+              <span class="scarf-letter">A</span>
+              <span>استقلال (Autonomy)</span>
+            </button>
+            <button type="button" class="scarf-btn" onclick="selectScarf('R', this)">
+              <span class="scarf-letter">R</span>
+              <span>تعلق (Relatedness)</span>
+            </button>
+            <button type="button" class="scarf-btn" onclick="selectScarf('F', this)">
+              <span class="scarf-letter">F</span>
+              <span>عدالت (Fairness)</span>
+            </button>
+          </div>
+
+          <div class="scarf-detail-card" id="scarf-detail-card" style="margin-top: var(--space-md);">
+            <div class="scarf-col threat">
+              <strong style="display:block; margin-bottom:var(--space-xs); color:var(--error);">محرک تهدید مغز در جلسه بازخورد</strong>
+              <p id="scarf-threat-text">جمله «می‌توانم یک بازخورد بهت بدهم؟» یا انتقاد در جمع، جایگاه فرد را تهدید کرده و آمیگدال را در حالت دفاعی قفل می‌کند.</p>
+            </div>
+            <div class="scarf-col reward">
+              <strong style="display:block; margin-bottom:var(--space-xs); color:var(--primary);">راهکار رؤسای مکو برای ایجاد پاداش و امنیت</strong>
+              <p id="scarf-reward-text">پیش از ارائه نقد، از همکار بخواهید خودش عملکردش را ارزیابی کند (خودبازخوردی) و پیشرفت‌های جزئی واقعی او را صریح ببینید.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: WATER PRESSURE, BISCUITS, GOLDFISH & 4 TALENT CONVERSATIONS -->
+        <div id="tab-rituals" hidden>
+          <p style="margin-bottom: var(--space-md);">
+            بازخورد موفق یک رویداد سالانه نیست؛ نتیجه عادت‌های کوچک انسانی و گفت‌وگوهای هدفمند با هر عضو تیم است. روی هر کارت کلیک کنید:
+          </p>
+          <div class="ritual-grid">
+            <button type="button" class="ritual-card is-active" onclick="selectRitual(this)">
+              <span class="ritual-kicker">عادت ۱ — حل اصطکاک روزمره</span>
+              <h4>جزئیات «فشار آب دوش»</h4>
+              <p>اولین اقدام تد لاسو در باشگاه، حل مشکل فشار آب دوش بازیکنان بود. وقتی مدیران مکو موانع کوچک روزمره همکاران را سریع برطرف می‌کنند، تیم می‌فهمد صدایشان شنیده می‌شود.</p>
+            </button>
+
+            <button type="button" class="ritual-card" onclick="selectRitual(this)">
+              <span class="ritual-kicker">عادت ۲ — پل ارتباطی بدون دفاع</span>
+              <h4>بیسکوییت با رئیس + دسترسی‌پذیری</h4>
+              <p>گفت‌وگوهای کوتاه و صمیمی خارج از تنش پروژه (و در دسترس بودن مدیر)، فاصله قدرت را کم می‌کند تا همکاران در مکو بدون ترس از قضاوت، اشتباهات را زود گزارش دهند.</p>
+            </button>
+
+            <button type="button" class="ritual-card" onclick="selectRitual(this)">
+              <span class="ritual-kicker">عادت ۳ — تاب‌آوری پس از خطا</span>
+              <h4>ماهی قرمز باش <bdi dir="ltr">(Be a Goldfish)</bdi></h4>
+              <p>حافظه ۱۰ ثانیه‌ای برای سرزنش، نه برای یادگیری: بعد از خطا در پروژه مکو، سریع عامل قابل کنترل را پیدا کنید، مسئول گام اصلاحی را مشخص کنید و پرونده سرزنش را ببندید.</p>
+            </button>
+
+            <button type="button" class="ritual-card" onclick="selectRitual(this)">
+              <span class="ritual-kicker">عادت ۴ — تفکیک ۴ گفت‌وگوی استعداد (CCL)</span>
+              <h4>متناسب‌سازی گفت‌وگو با هر همکار</h4>
+              <p>برای استعداد برتر روی سرمایه‌گذاری آینده؛ برای همکار پایدار روی حفظ و گسترش ارزش؛ برای تازه‌وارد مستعد روی موفقیت کوتاه‌مدت؛ و برای عملکرد ضعیف روی اصلاح شفاف «اینجا و اکنون» تمرکز کنید.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MECO INTERACTIVE SIMULATOR -->
+    <section id="sec-practice" class="module-section">
+      <div class="section-head">
+        <span class="section-kicker">
+          <i data-lucide="target" aria-hidden="true" style="width:16px;height:16px;"></i>
+          گام چهارم — تمرین عملی ویژه رؤسا و مسئولین شرکت مکو
+        </span>
+        <h2 class="section-title">شما به عنوان مدیر در شرکت مکو چه واکنشی نشان می‌دهید؟</h2>
+        <p class="section-lede">
+          یکی از ۳ موقعیت کاری زیر را انتخاب کنید و بهترین پاسخ مدیریتی را بزنید تا اثر فوری آن بر اعتماد، ایمنی روانی و کیفیت عملکرد تیم را ببینید:
+        </p>
+      </div>
+
+      <div class="simulator-shell">
+        <div class="pill-row" role="tablist" aria-label="سناریوهای مدیریتی شرکت مکو">
+          <button type="button" class="color-tab is-active" data-tone="mustard" onclick="selectSimScenario(0, this)">سناریو ۱: متخصص توانمند اما تک‌رو</button>
+          <button type="button" class="color-tab" data-tone="teal" onclick="selectSimScenario(1, this)">سناریو ۲: افت کیفیت گزارش هفتگی</button>
+          <button type="button" class="color-tab" data-tone="orange" onclick="selectSimScenario(2, this)">سناریو ۳: خطا در جلسه مهم با ذی‌نفعان</button>
+        </div>
+
+        <div class="sim-scenario-banner">
+          <strong id="sim-situation-title" style="font-size:1.1rem;">سناریو ۱: متخصصی مثل «جیمی تارت» در تیم مکو</strong>
+          <p id="sim-situation-desc">
+            یکی از کارشناسان کلیدی واحد شما خروجی فردی بسیار قوی دارد، اما در جلسات دانش خود را با هم‌تیمی‌ها به اشتراک نمی‌گذارد و باعث کندی کل واحد شده است. در جلسه یک‌به‌یک چه می‌گویید؟
+          </p>
+        </div>
+
+        <div class="sim-options-grid" id="sim-options-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="sim-feedback-panel" id="sim-feedback-panel">
+          <div>
+            <span class="detail-pill-tag" id="sim-result-tag">تحلیل مربیگری</span>
+            <h4 id="sim-result-title" style="margin-top:var(--space-sm); font-size:1.15rem;">یک گزینه را انتخاب کنید</h4>
+            <p id="sim-result-text" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+              با کلیک روی هر یک از سه کارت بالا، رنگ کارت تغییر کرده و تحلیل دقیق اثر این جمله بر تیم مکو نمایش داده می‌شود.
+            </p>
+          </div>
+          <div class="meter-list">
+            <div class="meter-row">
+              <div class="meter-head"><span>ایمنی روانی و اعتماد</span><span id="meter-safety-val">—</span></div>
+              <div class="meter-track"><div class="meter-fill" id="meter-safety-bar" style="width:0%; background:var(--primary);"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>وضوح استاندارد و مسئولیت‌پذیری</span><span id="meter-clarity-val">—</span></div>
+              <div class="meter-track"><div class="meter-fill" id="meter-clarity-bar" style="width:0%; background:var(--tertiary);"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>انگیزه رشد و اصلاح پایدار</span><span id="meter-growth-val">—</span></div>
+              <div class="meter-track"><div class="meter-fill" id="meter-growth-bar" style="width:0%; background:var(--secondary);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DEDICATED PODCAST QR CODE ONLY (NO BUTTONS OR TEXT LINKS) -->
+    <section id="sec-podcast" class="podcast-qr-section" aria-labelledby="podcast-title">
+      <div class="section-head" style="align-items:center; margin-bottom:0;">
+        <span class="kicker-stamp">
+          <i data-lucide="headphones" aria-hidden="true" style="width:16px;height:16px;"></i>
+          نسخه صوتی میکرولرنینگ
+        </span>
+        <h2 id="podcast-title" class="section-title">پادکست اختصاصی «بازخورد به سبک تد لاسو»</h2>
+        <p class="section-lede" style="text-align:center;">
+          برای شنیدن فایل صوتی اختصاصی رؤسا و مسئولین شرکت مکو، تصویر QR کد زیر را با دوربین تلفن همراه خود اسکن کنید.
+        </p>
+      </div>
+
+      <div class="podcast-qr-frame" role="img" aria-label="QR کد پادکست اختصاصی بازخورد به سبک تد لاسو">
+        <div id="podcast-qr-container"></div>
+      </div>
+    </section>
+
+    <!-- SOURCES ATTRIBUTION (PLAIN TEXT ONLY) -->
+    <footer class="sources-footer">
+      <strong>منابع و مبانی علمی این میکرولرنینگ:</strong>
+      چارچوب «صراحت رادیکال» (<bdi dir="ltr">Kim Scott</bdi>)، پژوهش‌های «ایمنی روانی در تیم‌های کاری» (<bdi dir="ltr">Amy Edmondson</bdi>، مدرسه کسب‌وکار هاروارد و <bdi dir="ltr">MIT</bdi>)، مدل عصب‌شناختی <bdi dir="ltr">SCARF</bdi> (<bdi dir="ltr">David Rock</bdi>)، مدل بازخورد <bdi dir="ltr">SBI</bdi> و گفت‌وگوهای استعداد (مرکز رهبری خلاق <bdi dir="ltr">CCL</bdi>)، چرخه یادگیری تجربی در مدیریت مبتنی بر شواهد (<bdi dir="ltr">EBM — Scrum.org</bdi>) و تحلیل‌های رهبری مجموعه «تد لاسو» (<bdi dir="ltr">Lee Povey / IMPACT Group / Strategy People Culture / Lead It Like Lasso</bdi>).
+    </footer>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       1. PURE JAVASCRIPT ISO/IEC 18004 QR CODE ENCODER (VERSION 5-L)
+       Encodes the exact Google Drive Podcast URL into crisp SVG.
+       ============================================================ */
+    const PODCAST_DRIVE_URL = `https://drive.google.com/file/d/1fhX7U9RM1kxKTi_m_JkUc6ZN9JxoqwnM/view?usp=drive_link`;
+
+    const QR_GF_EXP = new Array(256);
+    const QR_GF_LOG = new Array(256);
+    (function initGaloisField() {
+      let x = 1;
+      for (let i = 0; i < 256; i++) {
+        QR_GF_EXP[i] = x;
+        x = x << 1;
+        if (x >= 256) x ^= 0x11d;
+      }
+      for (let i = 0; i < 255; i++) {
+        QR_GF_LOG[QR_GF_EXP[i]] = i;
+      }
+    })();
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return QR_GF_EXP[(QR_GF_LOG[a] + QR_GF_LOG[b]) % 255];
+    }
+
+    function rsGeneratorPoly(ecCount) {
+      let poly = [1];
+      for (let i = 0; i < ecCount; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = QR_GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function computeRsEc(data, ecCount) {
+      const gen = rsGeneratorPoly(ecCount);
+      const res = new Array(data.length + ecCount).fill(0);
+      for (let i = 0; i < data.length; i++) res[i] = data[i];
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            res[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    function getBchDigit(data) {
+      let digit = 0;
+      while (data !== 0) {
+        digit++;
+        data >>>= 1;
+      }
+      return digit;
+    }
+
+    function getFormatInfoBits(ecLevelBits, maskPattern) {
+      const G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | 1;
+      const G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+      const d = (ecLevelBits << 3) | maskPattern;
+      let rem = d << 10;
+      while (getBchDigit(rem) - getBchDigit(G15) >= 0) {
+        rem ^= G15 << (getBchDigit(rem) - getBchDigit(G15));
+      }
+      return ((d << 10) | rem) ^ G15_MASK;
+    }
+
+    function buildQrVersion5L(text) {
+      const size = 37; // Version 5 = 17 + 4*5
+      const totalDataCodewords = 108;
+      const ecCount = 26;
+
+      // Encode data bytes (Byte mode: 0100, 8-bit count)
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) {
+        bytes.push(text.charCodeAt(i) & 0xff);
+      }
+
+      const bits = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) {
+          bits.push((val >>> i) & 1);
+        }
+      }
+
+      pushBits(4, 4); // Byte mode
+      pushBits(bytes.length, 8);
+      for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+      // Terminator
+      for (let i = 0; i < 4 && bits.length < totalDataCodewords * 8; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCodewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataCodewords.push(b);
+      }
+      let padIdx = 0;
+      while (dataCodewords.length < totalDataCodewords) {
+        dataCodewords.push(padIdx % 2 === 0 ? 0xec : 0x11);
+        padIdx++;
+      }
+
+      const ecCodewords = computeRsEc(dataCodewords, ecCount);
+      const allCodewords = dataCodewords.concat(ecCodewords);
+      const allBits = [];
+      for (let i = 0; i < allCodewords.length; i++) {
+        for (let b = 7; b >= 0; b--) {
+          allBits.push((allCodewords[i] >>> b) & 1);
+        }
+      }
+
+      function createBaseMatrix(maskPattern) {
+        const m = Array.from({ length: size }, () => new Array(size).fill(null));
+
+        function placeFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r;
+              const cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inOuter = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6));
+              const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              m[rr][cc] = (inOuter || inInner) ? 1 : 0;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Alignment pattern at (30, 30) for Version 5
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            m[30 + r][30 + c] = dark ? 1 : 0;
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          if (m[6][i] === null) m[6][i] = i % 2 === 0 ? 1 : 0;
+          if (m[i][6] === null) m[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+
+        // Dark module
+        m[4 * 5 + 9][8] = 1;
+
+        // Format info (EC Level L = 0b01 = 1)
+        const fmt = getFormatInfoBits(1, maskPattern);
+        for (let i = 0; i < 15; i++) {
+          const mod = ((fmt >>> i) & 1) === 1 ? 1 : 0;
+          if (i < 6) m[i][8] = mod;
+          else if (i < 8) m[i + 1][8] = mod;
+          else m[size - 15 + i][8] = mod;
+
+          if (i < 8) m[8][size - i - 1] = mod;
+          else if (i < 9) m[8][15 - i] = mod;
+          else m[8][15 - i - 1] = mod;
+        }
+
+        // Place data bits in zigzag
+        let bitIdx = 0;
+        let inc = -1;
+        let row = size - 1;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          while (true) {
+            for (let c = 0; c < 2; c++) {
+              const cc = col - c;
+              if (m[row][cc] === null) {
+                let dark = bitIdx < allBits.length ? allBits[bitIdx] : 0;
+                bitIdx++;
+                let maskCond = false;
+                if (maskPattern === 0) maskCond = (row + cc) % 2 === 0;
+                else if (maskPattern === 1) maskCond = row % 2 === 0;
+                else if (maskPattern === 2) maskCond = cc % 3 === 0;
+                else if (maskPattern === 3) maskCond = (row + cc) % 3 === 0;
+                else if (maskPattern === 4) maskCond = (Math.floor(row / 2) + Math.floor(cc / 3)) % 2 === 0;
+                else if (maskPattern === 5) maskCond = ((row * cc) % 2) + ((row * cc) % 3) === 0;
+                else if (maskPattern === 6) maskCond = (((row * cc) % 2) + ((row * cc) % 3)) % 2 === 0;
+                else if (maskPattern === 7) maskCond = (((row + cc) % 2) + ((row * cc) % 3)) % 2 === 0;
+                if (maskCond) dark ^= 1;
+                m[row][cc] = dark;
+              }
+            }
+            row += inc;
+            if (row < 0 || row >= size) {
+              row -= inc;
+              inc = -inc;
+              break;
+            }
+          }
+        }
+        return m;
+      }
+
+      function calcPenalty(m) {
+        let penalty = 0;
+        // Rule 1: 5+ adjacent same color
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (m[r][c] === m[r][c - 1]) {
+              run++;
+              if (run === 5) penalty += 3;
+              else if (run > 5) penalty += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (m[r][c] === m[r - 1][c]) {
+              run++;
+              if (run === 5) penalty += 3;
+              else if (run > 5) penalty += 1;
+            } else run = 1;
+          }
+        }
+        // Rule 2: 2x2 blocks
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = m[r][c];
+            if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) {
+              penalty += 3;
+            }
+          }
+        }
+        // Rule 4: dark ratio
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) if (m[r][c] === 1) darkCount++;
+        }
+        const percent = (darkCount * 100) / (size * size);
+        penalty += Math.floor(Math.abs(percent - 50) / 5) * 10;
+        return penalty;
+      }
+
+      let bestMatrix = null;
+      let minPenalty = Infinity;
+      for (let mask = 0; mask < 8; mask++) {
+        const candidate = createBaseMatrix(mask);
+        const p = calcPenalty(candidate);
+        if (p < minPenalty) {
+          minPenalty = p;
+          bestMatrix = candidate;
+        }
+      }
+      return bestMatrix;
+    }
+
+    function renderPodcastQr() {
+      const container = document.getElementById('podcast-qr-container');
+      if (!container) return;
+      const matrix = buildQrVersion5L(PODCAST_DRIVE_URL);
+      const size = matrix.length;
+      const quiet = 3;
+      const total = size + quiet * 2;
+      let rects = ``;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c] === 1) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="var(--on-surface)" />`;
+          }
+        }
+      }
+      container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="220" height="220" shape-rendering="crispEdges" aria-hidden="true"><rect width="${total}" height="${total}" fill="var(--surface-container-low)"/>${rects}</svg>`;
+    }
+
+    /* ============================================================
+       2. INTERACTIVE CONTENT DATA (GROUNDED IN SOURCES & MECO)
+       ============================================================ */
+    const LENS_DATA = {
+      tone: {
+        whiplashQ: `«پنج، شش... دوباره داری عقب می‌مانی! چرا این‌قدر بی‌دقتی؟» — لحن تهدیدآمیز که برای گرفتن فرمانبرداری فوری، عزت نفس فرد را هدف می‌گیرد.`,
+        lassoQ: `«تو در خیلی از کارها فوق‌العاده‌ای جیمی، جز یک چیز... گاهی فراموش می‌کنی یکی از ۱۱ نفر هستی. اگر «من» را به «ما» تبدیل کنی، سقف پروازت بی‌نهایت است.»`,
+        insight: `در سبک تد لاسو، استاندارد بالا حفظ می‌شود اما «شخص» از «عملکرد» جدا می‌شود: ۱) رفتار را نقد کنید نه شخصیت همکار را؛ ۲) باور و اعتماد خود را به توانایی او شفاف بگویید؛ ۳) گام عملی بعدی را دقیق مشخص کنید.`
+      },
+      brain: {
+        whiplashQ: `آمیگدال مغز در حالت «تهدید و اجتناب» قفل می‌شود؛ فرد تمام انرژی ذهنی‌اش را صرف دفاع یا پنهان شدن می‌کند و خلاقیت و یادگیری از کار می‌افتد.`,
+        lassoQ: `حالت «گشودگی و امنیت روانی» فعال می‌شود؛ همکار بدون ترس از تحقیر، دفاعش را پایین می‌آورد و می‌تواند بازخورد اصلاحی را واقعاً بشنود.`,
+        insight: `وقتی همکار در شرکت مکو احساس کند مدیرش پشت اوست، آستانه پذیرش نقد بالا می‌رود و به جای پنهان کردن خطاهای پروژه، خیلی زودتر برای رفع آن‌ها مشورت می‌گیرد.`
+      },
+      scene: {
+        whiplashQ: `فلچر در فیلم ویپلش با شمارش‌های تحقیرآمیز و پرتاب صندلی، فشار بیرونی را به اوج می‌رساند تا اطاعت لحظه‌ای بگیرد.`,
+        lassoQ: `تد لاسو مستقیماً مشکل خودخواهی جیمی تارت را بیان می‌کند اما با یادآوری ارزش تیمی و احترام شخصی، مسیر تغییر را نشان می‌دهد.`,
+        insight: `هر دو رهبر به عملکرد بالا اهمیت می‌دهند؛ تفاوت اصلی اینجاست که یک رهبر هنگام دادن بازخورد، هیجان و پرخاشگری خودش را مدیریت می‌کند و دیگری بر سر تیم خالی می‌کند.`
+      },
+      meco: {
+        whiplashQ: `نتیجه در شرکت مکو: همکاران فقط در حضور مدیر کار می‌کنند، از ارائه ایده‌های تازه می‌ترسند و خطاهای فنی را تا آخرین لحظه گزارش نمی‌دهند.`,
+        lassoQ: `نتیجه در شرکت مکو: مالکیت‌پذیری جمعی، گزارش سریع موانع، افزایش همکاری بین واحدها و رشد مداوم کیفیت خروجی‌ها.`,
+        insight: `رؤسا و مسئولین شرکت مکو با جایگزینی «کنترل مبتنی بر ترس» با «صراحت توأم با احترام»، پایداری عملکرد واحد خود را در شرایط پرفشار تضمین می‌کنند.`
+      }
+    };
+
+    const CANDOR_DATA = {
+      radical: {
+        tag: `خانه منتخب: صراحت رادیکال`,
+        heading: `مثال «اسفناج لای دندان» و کت‌وشلوار نیت`,
+        story: `در سریال تد لاسو، تد پیش از گفتن یک حقیقت ناخوشایند به نیت، می‌پرسد: «اگر اسفناج لای دندانت بود، دوست داشتی بهت بگویم؟» و سپس صریح می‌گوید کت‌وشلوارش مناسب نیست. چون نیت مطمئن است تد برایش ارزش قائل است، نه تنها نمی‌رنجد بلکه با اعتمادبه‌نفس تغییر می‌کند.`,
+        meco: `«آرش، ایده‌ای که برای گزارش ارائه دادی نشان می‌دهد چقدر برای کیفیت کار وقت گذاشته‌ای؛ با این حال، بخش تحلیل ریسک هنوز برای تصمیم‌گیری مدیران مکو کافی نیست. بیا ۱۵ دقیقه روی دو شاخص کلیدی‌اش با هم کار کنیم تا ارائه فردا بی‌نقص باشد.»`
+      },
+      obnoxious: {
+        tag: `خانه منتخب: پرخاشگری آزاردهنده`,
+        heading: `چالش مستقیم بدون دلسوزی شخصی`,
+        story: `وقتی مدیر بدون ساختن رابطه انسانی و نشان دادن احترام، عیب کار را مستقیم به رخ می‌کشد. حتی اگر حرف مدیر درست باشد، فرد پیام را به شکل حمله شخصی دریافت می‌کند و در برابر تغییر مقاومت نشان می‌دهد.`,
+        meco: `«این گزارش اصلاً در حد شرکت مکو نیست و مشخص است هیچ دقتی نکرده‌ای؛ تا شب اصلاحش کن وگرنه باید جوابگو باشی.»`
+      },
+      ruinous: {
+        tag: `خانه منتخب: همدلی مخرب`,
+        heading: `تعارفِ مهربان‌نما اما آسیب‌زا`,
+        story: `مدیر برای اینکه همکارش ناراحت نشود، ضعف واقعی کار را نمی‌گوید یا با جملات مبهم می‌پوشاند. در کوتاه‌مدت فضا آرام است، اما در بلندمدت همکار فرصت رشد را از دست می‌دهد و پروژه با کیفیت پایین جلو می‌رود.`,
+        meco: `«عالی بود، خیلی زحمت کشیدی!» (در حالی که مدیر در دلش می‌داند خروجی پر از خطاست و تصمیم می‌گیرد خودش شبانه آن را اصلاح کند).`
+      },
+      manipulative: {
+        tag: `خانه منتخب: عدم صداقت فریبکارانه`,
+        heading: `نبودِ هم‌زمانِ دلسوزی و صراحت`,
+        story: `مدیر نه دغدغه رشد فرد را دارد و نه جرئت گفت‌وگوی شفاف. نتیجه آن تحسین‌های غیرصادقانه در روبه‌رو و گله‌گذاری یا قضاوت‌های منفی در جلسات پشت پرده است که اعتماد سازمانی را می‌سوزاند.`,
+        meco: `لبخند و تأیید ظاهری در جلسه واحد مکو، و سپس ارسال ایمیل انتقادی یا جایگزینی بی‌سروصدای فرد بدون گفت‌وگوی رو در رو.`
+      }
+    };
+
+    const SBI_PRESETS = {
+      delay: [
+        { k: `۱. موقعیت (S)`, v: `در جلسه هم‌اندیشی روز سه‌شنبه ساعت ۱۰ صبح برای تحویل فاز دوم پروژه مکو...` },
+        { k: `۲. رفتار (B)`, v: `ارسال داده‌های نهایی گزارش با ۴۸ ساعت تأخیر و بدون اطلاع‌رسانی قبلی انجام شد.` },
+        { k: `۳. تأثیر (I)`, v: `تیم فنی مجبور شد زمان‌بندی تست را فشرده کند و تصمیم‌گیری جلسه به تعویق افتاد.` },
+        { k: `۴. پرسش از نیت (+I)`, v: `چه مانعی پیش آمد که باعث این تأخیر شد و چطور می‌توانیم زودتر هماهنگ شویم؟` }
+      ],
+      interrupt: [
+        { k: `۱. موقعیت (S)`, v: `امروز صبح در جلسه هماهنگی واحد عملیات مکو، زمانی که خانم کریمی توضیح می‌داد...` },
+        { k: `۲. رفتار (B)`, v: `سه بار وسط جمله ایشان صحبتشان را قطع کردید و بحث را به موضوع دیگری بردید.` },
+        { k: `۳. تأثیر (I)`, v: `رشته کلام قطع شد، چند نکته فنی مهم مطرح نشد و فضای مشارکت همکاران سرد شد.` },
+        { k: `۴. پرسش از نیت (+I)`, v: `متوجه شدم موضوع برایتان خیلی فوری بود؛ چطور می‌توانیم هم دغدغه شما را سریع بشنویم و هم فرصت بیان کامل را حفظ کنیم؟` }
+      ],
+      praise: [
+        { k: `۱. موقعیت (S)`, v: `دیروز بعدازظهر هنگام بروز اختلال در سامانه گزارش‌گیری شرکت مکو...` },
+        { k: `۲. رفتار (B)`, v: `بدون اینکه منتظر دستور بمانید، ریشه خطا را مستند کردید و راه‌حل جایگزین را به تیم دادید.` },
+        { k: `۳. تأثیر (I)`, v: `همکاران با آرامش کارشان را ادامه دادند و از توقف دو ساعته کار جلوگیری شد.` },
+        { k: `۴. پرسش از نیت (+I)`, v: `این مدل واکنش سریع عالی بود؛ دوست دارم تجربه‌ات را در جلسه هفتگی با بقیه هم به اشتراک بگذاری، موافقی؟` }
+      ]
+    };
+
+    const FLIP_CARD_CONTENT = [
+      {
+        origTitle: `«چرا دوباره این اشتباه تکراری رو انجام دادی؟»`,
+        origBody: `این پرسش فوری موضع تدافعی می‌سازد و فرد به جای حل مسئله، دنبال توجیه می‌گردد.`,
+        lassoTitle: `«توضیح بده چه مسیری تو رو به این تصمیم رسوند؟»`,
+        lassoBody: `به جای محاکمه، فرآیند فکر همکار را می‌شنوید تا ریشه واقعی خطا در سیستم یا برداشت نادرست پیدا شود.`
+      },
+      {
+        origTitle: `«نه، این پیشنهاد اصلاً عملی نیست، اما شاید بعداً بررسی کنیم.»`,
+        origBody: `عبارت «نه، اما…» دروازه مشارکت را می‌بندد و انگیزه ارائه ایده جدید در مکو را کم می‌کند.`,
+        lassoTitle: `«بله، این ایده بخش مهمی از نیاز ما را حل می‌کند، و برای اجرا باید بودجه و زمانش را تنظیم کنیم.»`,
+        lassoBody: `اصل «بله، و…» به معنای تأیید کورکورانه نیست؛ یعنی سهم فکری همکار را می‌پذیرید و سپس محدودیت واقعی را اضافه می‌کنید.`
+      },
+      {
+        origTitle: `«می‌خواهم نظارت کنم تا ببینم کجا کم‌کاری می‌کنی.»`,
+        origBody: `نگاه مچ‌گیرانه باعث پنهان‌کاری خطاها و افت کیفیت خروجی واقعی می‌شود.`,
+        lassoTitle: `«در این پروژه روی چه مهارتی می‌خواهی تمرکز کنی و من چطور می‌توانم کمکت کنم؟»`,
+        lassoBody: `همراهی مربیانه تد لاسو حس همکاری می‌سازد و همکار با اشتیاق بیشتری بازخورد شما را می‌شنود.`
+      }
+    ];
+
+    const SCARF_DATA = {
+      S: {
+        threat: `جمله «می‌توانم یک بازخورد بهت بدهم؟» یا انتقاد در جمع، جایگاه فرد را تهدید کرده و آمیگدال را در حالت دفاعی قفل می‌کند.`,
+        reward: `پیش از ارائه نقد، از همکار بخواهید خودش عملکردش را ارزیابی کند (خودبازخوردی) و پیشرفت‌های جزئی واقعی او را صریح ببینید.`
+      },
+      C: {
+        threat: `انتظارات مبهم و بازخوردهای کلی مثل «باید بهتر بشوی» بدون شاخص مشخص، مغز را دچار اضطراب و بلاتکلیفی می‌کند.`,
+        reward: `اهداف کوتاه‌مدت و گام‌های عملی را شفاف تعریف کنید تا همکار دقیقاً بداند معیار موفقیت در واحد مکو چیست.`
+      },
+      A: {
+        threat: `لحن دستوری مطلق («الان باید دقیقاً این کار را بکنی») حس اختیار را می‌گیرد و مقاومت پنهان می‌سازد.`,
+        reward: `به جای تک‌دستور، حق انتخاب بدهید: «دو مسیر برای حل این چالش داریم؛ کدام یک از نظر تو بهتر جواب می‌دهد؟»`
+      },
+      R: {
+        threat: `فاصله سرد اداری و بی‌توجهی به ارتباط انسانی باعث می‌شود مغز، مدیر را در جایگاه «غریبه یا ناظر تهدیدگر» دسته‌بندی کند.`,
+        reward: `درست مثل احترام تد به نیت، نام همکاران را بدانید، دغدغه‌هایشان را بشنوید و گفتگوهای صمیمی کوتاه داشته باشید.`
+      },
+      F: {
+        threat: `وقتی معیارهای ارزیابی در شرکت شفاف نباشد یا با افراد مختلف برخورد دوگانه شود، حس بی‌عدالتی انگیزه تیم را نابود می‌کند.`,
+        reward: `قوانین تیمی و بازخوردهای رفتاری را با استاندارد یکسان برای همه (حتی ستاره‌های تیم مثل جیمی تارت) اجرا کنید.`
+      }
+    };
+
+    const SIM_SCENARIOS = [
+      {
+        title: `سناریو ۱: متخصصی مثل «جیمی تارت» در تیم مکو`,
+        desc: `یکی از کارشناسان کلیدی واحد شما خروجی فردی بسیار قوی دارد، اما در جلسات دانش خود را با هم‌تیمی‌ها به اشتراک نمی‌گذارد و باعث کندی کل واحد شده است. در جلسه یک‌به‌یک چه می‌گویید؟`,
+        options: [
+          {
+            label: `پاسخ الف — فشار و تحقیر`,
+            text: `«فکر کردی کی هستی؟ اینجا شرکت مکوست نه نمایش تک‌نفره! اگر همین الان روشت رو عوض نکنی، جایگزینت می‌کنم.»`,
+            grade: `harsh`,
+            tag: `پرخاشگری آزاردهنده (سبک ویپلش)`,
+            resultTitle: `اطاعت کوتاه‌مدت با هزینه سنگین اعتماد`,
+            resultText: `تهدید مستقیم، واکنش دفاعی شدید ایجاد می‌کند. کارشناس ممکن است از ترس موقتاً سکوت کند، اما انگیزه خلاقیتش می‌میرد یا به فکر ترک تیم می‌افتد.`,
+            safety: 18,
+            clarity: 65,
+            growth: 22
+          },
+          {
+            label: `پاسخ ب — تعارف و چشم‌پوشی`,
+            text: `«ممنون از کارهای خوبت، واقعاً عالی هستی! فقط اگر وقت کردی گاهی با بچه‌ها هم کمی بیشتر هماهنگ باش.»`,
+            grade: `soft`,
+            tag: `همدلی مخرب (خوشایند بودن به جای مهربانی)`,
+            resultTitle: `پیام مبهم، ادامه مشکل قبلی`,
+            resultText: `کارشناس فقط بخش «عالی هستی» را می‌شنود و هیچ فوریت یا رفتار مشخصی برای تغییر دریافت نمی‌کند. سایر اعضای تیم مکو هم حس بی‌عدالتی می‌گیرند.`,
+            safety: 78,
+            clarity: 20,
+            growth: 30
+          },
+          {
+            label: `پاسخ ج — باور + صراحت تد لاسو`,
+            text: `«توانایی فنی تو برای واحد ما واقعاً ارزشمند است، اما دیروز در جلسه دیدم مستندات را فقط موقع پرسش مستقیم ارائه دادی و تیم دو روز معطل ماند. ما به تو برای تبدیل شدن «من» به «ما» نیاز داریم؛ چطور می‌توانیم این انتقال دانش را از فردا ساختارمند کنیم؟»`,
+            grade: `best`,
+            tag: `صراحت رادیکال + مدل SBI+I`,
+            resultTitle: `حفظ استاندارد بالا همراه با حفظ شأن انسانی`,
+            resultText: `شخص از رفتار تفکیک شد، تأثیر تیمی با واقعیت مشخص بیان شد و هم‌زمان باور مدیر به ارزش همکار و دعوت به حل مسئله حفظ گردید.`,
+            safety: 94,
+            clarity: 95,
+            growth: 92
+          }
+        ]
+      },
+      {
+        title: `سناریو ۲: افت کیفیت و تأخیر در گزارش هفتگی`,
+        desc: `همکاری که معمولاً دقیق و منظم است، در دو هفته اخیر گزارش‌های واحد را با خطاهای محاسباتی و تأخیر تحویل داده است. اولین گام شما در گفت‌وگو چیست؟`,
+        options: [
+          {
+            label: `پاسخ الف — برچسب و قضاوت فوری`,
+            text: `«خیلی بی‌مسئولیت شدی! این کیفیت کار اصلاً قابل قبول نیست، معلوم نیست حواست کجاست.»`,
+            grade: `harsh`,
+            tag: `قضاوت شخصیتی (ضد ایمنی روانی)`,
+            resultTitle: `تهدید جایگاه (Status Threat)`,
+            resultText: `برچسب «بی‌مسئولیت» گذشته مثبت همکار را نادیده می‌گیرد و مانع می‌شود ریشه واقعی مشکل (مثلاً فشار کاری یا ابهام ابزار) را بیان کند.`,
+            safety: 15,
+            clarity: 45,
+            growth: 20
+          },
+          {
+            label: `پاسخ ب — کنجکاوی + استاندارد روشن`,
+            text: `«من می‌دانم دقت کار برایت مهم است، اما در دو گزارش اخیر سه‌شنبه خطای فرمولی داشتیم که تصمیم جلسه مدیران را عقب انداخت. قبل از هر چیز می‌خواهم بدانم چه چالشی این دو هفته پیش آمده و برای رفعش چه کمکی می‌توانم بکنم؟»`,
+            grade: `best`,
+            tag: `کنجکاوی بدون قضاوت + صراحت رادیکال`,
+            resultTitle: `کشف ریشه مسئله و بازتنظیم سریع`,
+            resultText: `با یادآوری سابقه مثبت و بیان شفاف خطای مشاهده‌شده، درِ گفت‌وگوی صادقانه باز می‌شود تا مانع اصلی برطرف گردد.`,
+            safety: 92,
+            clarity: 90,
+            growth: 94
+          },
+          {
+            label: `پاسخ ج — اصلاح پنهانی توسط خود مدیر`,
+            text: `«عیبی ندارد، خسته بودی؛ خودم آخر وقت فایل‌ها را اصلاح می‌کنم تا به جلسه برسد.»`,
+            grade: `soft`,
+            tag: `همدلی مخرب (تضعیف یادگیری)`,
+            resultTitle: `فرسودگی مدیر و تکرار خطا`,
+            resultText: `اگرچه فشار لحظه‌ای برداشته می‌شود، همکار متوجه خطایش نمی‌شود و مدیر به جای مربیگری، درگیر کارهای اجرایی سطح پایین می‌ماند.`,
+            safety: 75,
+            clarity: 15,
+            growth: 18
+          }
+        ]
+      },
+      {
+        title: `سناریو ۳: اشتباه فنی در جلسه مهم با ذی‌نفعان`,
+        desc: `یکی از سرپرستان زیرمجموعه شما در ارائه به مشتریان شرکت مکو، عدد اشتباهی را اعلام کرده و پس از جلسه بسیار مضطرب و نگران است. برخورد شما چیست؟`,
+        options: [
+          {
+            label: `پاسخ الف — ماهی قرمز + اصلاح عملی`,
+            text: `«نگران نباش، اشتباه بخشی از کار پرفشار است. الان شبیه ماهی قرمز سرزنش را کنار بگذاریم: ۱) ایمیل اصلاحی شفاف بفرستیم؛ ۲) چک‌لیست دو دقیقه‌ای قبل از جلسه بگذاریم تا تکرار نشود. نظرت چیست؟»`,
+            grade: `best`,
+            tag: `ماهی قرمز باش + حفظ مسئولیت‌پذیری`,
+            resultTitle: `بازتنظیم هیجانی و یادگیری سازنده`,
+            resultText: `همکار از فلج شدن در عذاب وجدان نجات پیدا می‌کند، مسئولیت اصلاح را خودش به عهده می‌گیرد و یک بهبود سیستمی برای مکو شکل می‌گیرد.`,
+            safety: 95,
+            clarity: 92,
+            growth: 95
+          },
+          {
+            label: `پاسخ ب — یادآوری مداوم خطا`,
+            text: `«این اشتباه آبروی کل شرکت مکو را برد! مطمئن باش تا چند ماه دیگر نمی‌توانم چنین ارائه‌ای را به تو بسپارم.»`,
+            grade: `harsh`,
+            tag: `ترس و تنبیه بلندمدت`,
+            resultTitle: `توقف ریسک‌پذیری سالم در تیم`,
+            resultText: `وقتی یک خطا به سلب اعتماد دائمی ختم شود، هیچ‌کس در تیم داوطلب پذیرش مسئولیت‌های مهم نخواهد شد.`,
+            safety: 12,
+            clarity: 50,
+            growth: 15
+          },
+          {
+            label: `پاسخ ج — بی‌تفاوتی نسبت به اصلاح`,
+            text: `«ولش کن، پیش می‌آید دیگر! اصلاً لازم نیست به مشتری چیزی بگوییم، شاید متوجه نشدند.»`,
+            grade: `soft`,
+            tag: `حذف استاندارد و شفافیت`,
+            resultTitle: `آسیب به اعتبار حرفه‌ای مکو`,
+            resultText: `قانون «ماهی قرمز» به معنای بی‌توجهی به اصلاح خطا نیست؛ خطا باید مسئولانه اصلاح شود بدون آنکه فرد تحقیر گردد.`,
+            safety: 65,
+            clarity: 18,
+            growth: 25
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       3. INTERACTION HANDLERS (HOISTED FUNCTIONS)
+       ============================================================ */
+    let currentLens = 'tone';
+    let currentSimIndex = 0;
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectComparisonLens(lens, btn) {
+      currentLens = lens;
+      const container = btn ? btn.parentElement : null;
+      if (container) {
+        container.querySelectorAll('.color-tab').forEach(b => b.classList.remove('is-active'));
+      }
+      if (btn) btn.classList.add('is-active');
+
+      const data = LENS_DATA[lens];
+      if (!data) return;
+      const wq = document.getElementById('whiplash-quote');
+      const lq = document.getElementById('lasso-quote');
+      const it = document.getElementById('compare-insight-text');
+      if (wq) wq.textContent = data.whiplashQ;
+      if (lq) lq.textContent = data.lassoQ;
+      if (it) it.textContent = data.insight;
+    }
+
+    function focusCompareSide(side) {
+      const cw = document.getElementById('card-whiplash');
+      const cl = document.getElementById('card-lasso');
+      const it = document.getElementById('compare-insight-text');
+      if (cw) cw.classList.toggle('is-active', side === 'whiplash');
+      if (cl) cl.classList.toggle('is-active', side === 'lasso');
+      if (it) {
+        it.textContent = side === 'whiplash'
+          ? `هشدار مدیریتی: بازخورد مبتنی بر ترس ممکن است در لحظه اطاعت ایجاد کند، اما خلاقیت، بیان زودهنگام مشکلات و رشد واقعی همکاران مکو را متوقف می‌کند.`
+          : LENS_DATA[currentLens].insight;
+      }
+    }
+
+    function selectQuadrant(qKey, btn) {
+      document.querySelectorAll('.quadrant-card').forEach(c => c.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      const d = CANDOR_DATA[qKey];
+      if (!d) return;
+      const tag = document.getElementById('candor-tag');
+      const head = document.getElementById('candor-heading');
+      const story = document.getElementById('candor-story');
+      const meco = document.getElementById('candor-meco-example');
+      if (tag) tag.textContent = d.tag;
+      if (head) head.textContent = d.heading;
+      if (story) story.textContent = d.story;
+      if (meco) meco.textContent = d.meco;
+    }
+
+    function selectToolkitTab(tabKey, tone, btn) {
+      const row = btn ? btn.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.color-tab').forEach(b => b.classList.remove('is-active'));
+      }
+      if (btn) btn.classList.add('is-active');
+
+      const panel = document.getElementById('toolkit-panel');
+      if (panel) panel.setAttribute('data-tone', tone);
+
+      const tabs = ['sbi', 'curiosity', 'scarf', 'rituals'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.hidden = (t !== tabKey);
+      });
+    }
+
+    function selectSbiStep(idx, btn) {
+      document.querySelectorAll('.sbi-step-card').forEach(c => c.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      const parts = document.querySelectorAll('#sbi-script-output .sbi-part');
+      parts.forEach((p, i) => {
+        p.style.borderColor = (i === idx) ? 'var(--primary)' : 'var(--outline-variant)';
+        p.style.background = (i === idx) ? 'var(--tint-teal)' : 'var(--surface-container-low)';
+      });
+    }
+
+    function selectSbiPreset(presetKey, btn) {
+      const row = btn ? btn.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.color-tab').forEach(b => b.classList.remove('is-active'));
+      }
+      if (btn) btn.classList.add('is-active');
+
+      const items = SBI_PRESETS[presetKey];
+      const out = document.getElementById('sbi-script-output');
+      if (!items || !out) return;
+      out.innerHTML = items.map(item => `<div class="sbi-part"><strong>${item.k}</strong><span>${item.v}</span></div>`).join('');
+    }
+
+    function toggleFlipCard(card, idx) {
+      if (!card) return;
+      const data = FLIP_CARD_CONTENT[idx];
+      if (!data) return;
+      const flipped = card.classList.toggle('is-flipped');
+      const tag = card.querySelector('.flip-tag');
+      const title = card.querySelector('h4');
+      const body = card.querySelector('.flip-body');
+      if (flipped) {
+        if (tag) tag.textContent = `نسخه تد لاسو (کلیک برای بازگشت)`;
+        if (title) title.textContent = data.lassoTitle;
+        if (body) body.textContent = data.lassoBody;
+      } else {
+        if (tag) tag.textContent = `کلیک برای تبدیل به سبک تد لاسو`;
+        if (title) title.textContent = data.origTitle;
+        if (body) body.textContent = data.origBody;
+      }
+    }
+
+    function selectScarf(letter, btn) {
+      document.querySelectorAll('.scarf-btn').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+      const d = SCARF_DATA[letter];
+      if (!d) return;
+      const t = document.getElementById('scarf-threat-text');
+      const r = document.getElementById('scarf-reward-text');
+      if (t) t.textContent = d.threat;
+      if (r) r.textContent = d.reward;
+    }
+
+    function selectRitual(card) {
+      document.querySelectorAll('.ritual-card').forEach(c => c.classList.remove('is-active'));
+      if (card) card.classList.add('is-active');
+    }
+
+    function selectSimScenario(idx, btn) {
+      currentSimIndex = idx;
+      const row = btn ? btn.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.color-tab').forEach(b => b.classList.remove('is-active'));
+      }
+      if (btn) btn.classList.add('is-active');
+      renderSimScenario(idx);
+    }
+
+    function renderSimScenario(idx) {
+      const sc = SIM_SCENARIOS[idx];
+      if (!sc) return;
+      const st = document.getElementById('sim-situation-title');
+      const sd = document.getElementById('sim-situation-desc');
+      const grid = document.getElementById('sim-options-grid');
+      if (st) st.textContent = sc.title;
+      if (sd) sd.textContent = sc.desc;
+      if (grid) {
+        grid.innerHTML = sc.options.map((opt, oIdx) => `
+          <button type="button" class="sim-option-card" data-grade="${opt.grade}" onclick="chooseSimOption(${idx}, ${oIdx}, this)">
+            <span class="sim-opt-label">${opt.label}</span>
+            <p>${opt.text}</p>
+          </button>
+        `).join('');
+      }
+      resetSimFeedback();
+    }
+
+    function resetSimFeedback() {
+      const tag = document.getElementById('sim-result-tag');
+      const title = document.getElementById('sim-result-title');
+      const text = document.getElementById('sim-result-text');
+      if (tag) tag.textContent = `تحلیل مربیگری`;
+      if (title) title.textContent = `یک گزینه را انتخاب کنید`;
+      if (text) text.textContent = `با کلیک روی هر یک از سه کارت بالا، رنگ کارت تغییر کرده و تحلیل دقیق اثر این جمله بر تیم مکو نمایش داده می‌شود.`;
+      setMeter('safety', 0, '—', 'var(--primary)');
+      setMeter('clarity', 0, '—', 'var(--tertiary)');
+      setMeter('growth', 0, '—', 'var(--secondary)');
+    }
+
+    function setMeter(name, pct, label, color) {
+      const bar = document.getElementById('meter-' + name + '-bar');
+      const val = document.getElementById('meter-' + name + '-val');
+      if (bar) {
+        bar.style.width = pct + '%';
+        bar.style.background = color;
+      }
+      if (val) val.textContent = label;
+    }
+
+    function chooseSimOption(scIdx, optIdx, btn) {
+      const sc = SIM_SCENARIOS[scIdx];
+      if (!sc || !sc.options[optIdx]) return;
+      const opt = sc.options[optIdx];
+
+      document.querySelectorAll('.sim-option-card').forEach(c => c.classList.remove('is-chosen'));
+      if (btn) btn.classList.add('is-chosen');
+
+      const tag = document.getElementById('sim-result-tag');
+      const title = document.getElementById('sim-result-title');
+      const text = document.getElementById('sim-result-text');
+      if (tag) tag.textContent = opt.tag;
+      if (title) title.textContent = opt.resultTitle;
+      if (text) text.textContent = opt.resultText;
+
+      const barColor = opt.grade === 'best' ? 'var(--primary)' : (opt.grade === 'soft' ? 'var(--warning)' : 'var(--error)');
+      setMeter('safety', opt.safety, opt.safety + '٪', barColor);
+      setMeter('clarity', opt.clarity, opt.clarity + '٪', barColor);
+      setMeter('growth', opt.growth, opt.growth + '٪', barColor);
+    }
+
+    /* ============================================================
+       4. INITIALIZATION & SCROLL REVEAL
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderPodcastQr();
+      renderSimScenario(0);
+      selectSbiStep(0, document.querySelector('.sbi-step-card'));
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const sections = document.querySelectorAll('.module-section');
+      if ('IntersectionObserver' in window) {
+        sections.forEach(s => s.classList.add('reveal-pending'));
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(s => obs.observe(s));
+      }
+    });
+  </script>
+</body>
+</html>
